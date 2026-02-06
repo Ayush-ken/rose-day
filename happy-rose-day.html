@@ -1,0 +1,260 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Rose Day Maahi ❤️</title>  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 40px 40px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      max-width: 700px;
+      animation: fadeIn 2s ease;
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 60px;
+      color: #e63946;
+      margin-bottom: 10px;
+    }
+
+    h2 { font-size: 24px; color: #333; }
+    p { font-size: 18px; color: #555; line-height: 1.6; }
+
+    button {
+      margin-top: 15px;
+      padding: 12px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 30px;
+      background: #e63946;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover { background: #d62839; }
+
+    /* Stickers */
+    .sticker { position: absolute; font-size: 40px; animation: wiggle 3s infinite; }
+    .sticker1 { top: 20px; left: 20px; }
+    .sticker2 { top: 20px; right: 20px; }
+    .sticker3 { bottom: 20px; left: 20px; }
+    .sticker4 { bottom: 20px; right: 20px; }
+
+    @keyframes wiggle {
+      0%,100% { transform: rotate(0deg); }
+      50% { transform: rotate(6deg); }
+    }
+
+    /* Floating Roses */
+    .rose { position: absolute; font-size: 30px; animation: float 6s linear infinite; }
+
+    @keyframes float {
+      0% { transform: translateY(100vh); opacity: 0; }
+      10% { opacity: 1; }
+      100% { transform: translateY(-10vh); opacity: 0; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .hidden-message {
+      display: none;
+      margin-top: 20px;
+      color: #e63946;
+      font-weight: 600;
+      font-size: 20px;
+    }
+
+    /* Slideshow */
+    .slideshow {
+      margin-top: 25px;
+      position: relative;
+    }
+
+    .slideshow img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    /* Game */
+    .game {
+      margin-top: 30px;
+      padding: 15px;
+      border: 2px dashed #ff7eb3;
+      border-radius: 15px;
+    }
+
+    .heart { position: absolute; font-size: 30px; cursor: pointer; animation: fall 3s linear; }
+
+    @keyframes fall {
+      from { transform: translateY(-50px); }
+      to { transform: translateY(100vh); }
+    }
+
+    /* Love Letter Popup */
+    .popup {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+      z-index: 5;
+    }
+
+    .popup-content {
+      background: #fff0f3;
+      padding: 30px;
+      border-radius: 20px;
+      max-width: 500px;
+      text-align: center;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .popup-content h2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 40px;
+      color: #e63946;
+    }
+
+    .popup-content p {
+      font-size: 18px;
+      color: #444;
+    }
+
+  </style></head>
+<body>  <!-- Stickers -->  <div class="sticker sticker1">💖</div>
+  <div class="sticker sticker2">🌹</div>
+  <div class="sticker sticker3">💌</div>
+  <div class="sticker sticker4">🧸</div>  <div class="card">
+    <h1>Happy Rose Day 🌹</h1>
+    <h2>My Beautiful Maahi ❤️</h2><p>
+  Just like a rose, you make everything around you more beautiful.
+  Thank you for being in my life and making every day brighter.
+</p>
+
+<button onclick="showMessage()">Click for a Surprise</button>
+<button onclick="openLetter()">Read My Love Letter 💌</button>
+
+<div class="hidden-message" id="surprise">
+  I love you Maahi, forever and always ❤️🌹
+</div>
+
+<!-- Slideshow -->
+<h3>Our Beautiful Memories 📸</h3>
+<div class="slideshow">
+  <img id="slide" src="img1.jpg" alt="Maahi">
+</div>
+
+<!-- Mini Game -->
+<div class="game">
+  <h3>Catch the Hearts 💕</h3>
+  <p>Score: <span id="score">0</span></p>
+  <button onclick="startGame()">Start Game</button>
+</div>
+
+  </div><!-- Love Letter Popup --><div class="popup" id="letterPopup">
+  <div class="popup-content">
+    <h2>My Love Letter to You</h2>
+    <p>
+      My dearest Maahi,<br><br>
+      From the moment you came into my life, everything became brighter and more beautiful.
+      Your smile is my favorite sight and your voice is my favorite sound.
+      I promise to stand by your side, support you, and love you endlessly.
+      You are my today, my tomorrow, and my forever.
+      <br><br>
+      Yours always ❤️
+    </p>
+    <button onclick="closeLetter()">Close</button>
+  </div>
+</div><script>
+  function showMessage() {
+    document.getElementById('surprise').style.display = 'block';
+  }
+
+  function openLetter() {
+    document.getElementById('letterPopup').style.display = 'flex';
+  }
+
+  function closeLetter() {
+    document.getElementById('letterPopup').style.display = 'none';
+  }
+
+  // Floating roses
+  function createRose() {
+    const rose = document.createElement('div');
+    rose.classList.add('rose');
+    rose.innerHTML = '🌹';
+    rose.style.left = Math.random() * 100 + 'vw';
+    document.body.appendChild(rose);
+    setTimeout(() => rose.remove(), 6000);
+  }
+  setInterval(createRose, 500);
+
+  // Slideshow logic
+  const images = ['img1.jpg','img2.jpg','img3.jpg','img4.jpg','img5.jpg','img6.jpg'];
+  let index = 0;
+  const slide = document.getElementById('slide');
+
+  setInterval(() => {
+    index = (index + 1) % images.length;
+    slide.src = images[index];
+  }, 2500);
+
+  // Game
+  let score = 0;
+  let gameInterval;
+
+  function startGame() {
+    score = 0;
+    document.getElementById('score').innerText = score;
+    clearInterval(gameInterval);
+
+    gameInterval = setInterval(createHeart, 800);
+
+    setTimeout(() => {
+      clearInterval(gameInterval);
+      alert('Game Over! Your score: ' + score + ' ❤️');
+    }, 15000);
+  }
+
+  function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.innerHTML = '❤️';
+    heart.style.left = Math.random() * 100 + 'vw';
+    document.body.appendChild(heart);
+
+    heart.onclick = () => {
+      score++;
+      document.getElementById('score').innerText = score;
+      heart.remove();
+    };
+
+    setTimeout(() => heart.remove(), 3000);
+  }
+</script></body>
+</html>
